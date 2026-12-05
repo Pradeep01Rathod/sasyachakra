@@ -1,0 +1,313 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+.page {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: #183d2c;
+  color: #fafaf5;
+  font-family: 'DM Sans', Arial, sans-serif;
+  text-align: left;
+}
+
+.page * {
+  box-sizing: border-box;
+}
+
+/* MAIN SOLUTION SECTION */
+
+.page .section {
+  width: 100%;
+  min-height: 768px;
+  padding: 96px 0 86px;
+  background: #183d2c;
+}
+
+.container {
+  width: 83.5%;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+/* CENTERED HEADER */
+
+.heading {
+  text-align: center;
+}
+
+.page .label {
+  display: block;
+  margin: 0;
+  color: #95ad6a;
+  font-family: 'DM Sans', Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  line-height: 20px;
+  text-transform: uppercase;
+}
+
+/* MAIN TITLE */
+
+.page .title {
+  margin: 30px auto 26px;
+  color: #fafaf5;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(40px, 4.25vw, 76px);
+  font-weight: 500;
+  line-height: 1.18;
+  letter-spacing: -1.5px;
+}
+
+.page .highlight {
+  color: #95ad6a;
+}
+
+.page .description {
+  max-width: 780px;
+  margin: 0 auto;
+  color: #c3d2c9;
+  font-family: 'DM Sans', Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 31px;
+}
+
+/* FOUR PROCESS CARDS */
+
+.page .grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 19px;
+  margin-top: 70px;
+}
+
+/* INDIVIDUAL CARD */
+
+.page .card {
+  display: block;
+  min-height: 220px;
+  margin: 0;
+  padding: 33px 26px;
+  border: 1px solid rgba(195, 210, 201, 0.23);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  text-align: left;
+
+  transition:
+    background-color 250ms ease,
+    border-color 250ms ease,
+    transform 250ms ease;
+}
+
+.page .number {
+  display: block;
+  color: #95ad6a;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 22px;
+  letter-spacing: 2px;
+}
+
+.page .cardTitle {
+  margin: 27px 0 12px;
+  color: #fafaf5;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+
+.page .cardDescription {
+  margin: 0;
+  color: #c3d2c9;
+  font-family: 'DM Sans', Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 25px;
+}
+
+.page .card:hover {
+  background: #204634;
+  border-color: #95ad6a;
+  transform: translateY(-4px);
+}
+
+/* MISSION SECTION */
+
+.page .mission {
+  padding: 100px 0;
+  background: #102b20;
+  color: #fafaf5;
+  border-top: 1px solid #496456;
+}
+
+.page .missionTitle {
+  margin: 30px 0;
+  color: #fafaf5;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(36px, 4.5vw, 72px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -1.5px;
+}
+
+.page .missionText {
+  max-width: 760px;
+  margin: 15px 0;
+  color: #c3d2c9;
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+/* NAVIGATION BUTTONS */
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.page .primary,
+.page .secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 16px 26px;
+  border-radius: 0;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 250ms ease;
+}
+
+.page .primary {
+  background: #95ad6a;
+  border: 1px solid #95ad6a;
+  color: #183d2c;
+}
+
+.page .primary:hover {
+  background: #b0c68a;
+}
+
+.page .secondary {
+  background: transparent;
+  border: 1px solid #95ad6a;
+  color: #fafaf5;
+}
+
+.page .secondary:hover {
+  background: #204634;
+}
+
+.page .primary:focus-visible,
+.page .secondary:focus-visible {
+  outline: 2px solid #fafaf5;
+  outline-offset: 4px;
+}
+
+.page .status {
+  display: block;
+  margin-top: 25px;
+  color: #c3d2c9;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* TABLET RESPONSIVE DESIGN */
+
+@media (max-width: 1024px) {
+  .page .section {
+    min-height: auto;
+    padding: 80px 0;
+  }
+
+  .container {
+    width: 88%;
+  }
+
+  .page .title {
+    font-size: 48px;
+    letter-spacing: -1px;
+  }
+
+  .page .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 50px;
+  }
+}
+
+/* MOBILE RESPONSIVE DESIGN */
+
+@media (max-width: 600px) {
+  .page .section,
+  .page .mission {
+    padding: 65px 0;
+  }
+
+  .page .label {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .page .title {
+    font-size: clamp(32px, 8.5vw, 44px);
+    line-height: 1.25;
+    letter-spacing: -0.8px;
+    margin: 24px auto;
+  }
+
+  .desktopBreak {
+    display: none;
+  }
+
+  .page .description {
+    font-size: 15px;
+    line-height: 27px;
+  }
+
+  .page .grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-top: 40px;
+  }
+
+  .page .card {
+    min-height: 180px;
+    padding: 25px;
+  }
+
+  .page .cardTitle {
+    margin-top: 20px;
+    font-size: 26px;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+
+  .page .missionTitle {
+    letter-spacing: -0.8px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .page .card,
+  .page .primary,
+  .page .secondary {
+    transition: none;
+  }
+
+  .page .card:hover {
+    transform: none;
+  }
+}

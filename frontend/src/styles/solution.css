@@ -1,0 +1,249 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+/* SOLUTION PAGE */
+
+.sc-solution-page {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: #173b2c;
+  color: #fafaf5;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.sc-solution-page * {
+  box-sizing: border-box;
+}
+
+/* MAIN SECTION */
+
+.sc-solution-section {
+  width: 100%;
+  min-height: 768px;
+  padding: 96px 0 86px;
+  background: #173b2c;
+}
+
+/* CONTENT CONTAINER */
+
+.sc-solution-container {
+  width: 83.5%;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+/* CENTERED HEADING */
+
+.sc-solution-heading {
+  text-align: center;
+}
+
+.sc-solution-label {
+  margin: 0;
+  color: #95ad6a;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  line-height: 20px;
+  text-transform: uppercase;
+}
+
+/* MAIN TITLE */
+
+.sc-solution-heading h2 {
+  margin: 30px auto 26px;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(40px, 4.25vw, 76px);
+  font-weight: 500;
+  letter-spacing: -1.5px;
+  line-height: 1.18;
+  color: #fafaf5;
+}
+
+.sc-solution-heading h2 span {
+  color: #95ad6a;
+}
+
+/* DESCRIPTION */
+
+.sc-solution-description {
+  max-width: 780px;
+  margin: 0 auto;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 31px;
+  color: #c3d2c9;
+}
+
+/* FOUR PROCESS CARDS */
+
+.sc-solution-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 70px;
+}
+
+/* INDIVIDUAL CARD */
+
+.sc-solution-card {
+  min-height: 220px;
+  padding: 33px 26px;
+  border: 1px solid #496456;
+  border-radius: 0;
+  background: transparent;
+  text-align: left;
+
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+/* CARD NUMBER */
+
+.sc-solution-number {
+  display: block;
+  color: #95ad6a;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  line-height: 22px;
+}
+
+/* CARD TITLE */
+
+.sc-solution-card h3 {
+  margin: 27px 0 12px;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #fafaf5;
+}
+
+/* CARD DESCRIPTION */
+
+.sc-solution-card p {
+  margin: 0;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 25px;
+  color: #c3d2c9;
+}
+
+/* CARD HOVER ANIMATION */
+
+.sc-solution-card:hover {
+  background: #204633;
+  border-color: #95ad6a;
+  transform: translateY(-4px);
+}
+
+/* MISSION SECTION */
+
+.sc-solution-page .reference-mission {
+  background: #102b20;
+  color: #fafaf5;
+}
+
+.sc-solution-page .reference-mission h2 {
+  color: #fafaf5;
+}
+
+/* TABLET RESPONSIVENESS */
+
+@media (max-width: 1024px) {
+
+  .sc-solution-section {
+    min-height: auto;
+    padding: 80px 0;
+  }
+
+  .sc-solution-container {
+    width: 88%;
+  }
+
+  .sc-solution-heading h2 {
+    font-size: 48px;
+    letter-spacing: -1px;
+  }
+
+  .sc-solution-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 50px;
+  }
+
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+  .sc-solution-section {
+    padding: 65px 0;
+  }
+
+  .sc-solution-container {
+    width: 88%;
+  }
+
+  .sc-solution-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .sc-solution-heading h2 {
+    font-size: clamp(32px, 8.5vw, 44px);
+    line-height: 1.2;
+    letter-spacing: -0.8px;
+    margin: 24px auto;
+  }
+
+  .sc-solution-heading h2 br {
+    display: none;
+  }
+
+  .sc-solution-heading h2 span + br + span::before {
+    content: ' ';
+  }
+
+  .sc-solution-description {
+    font-size: 15px;
+    line-height: 27px;
+  }
+
+  .sc-solution-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-top: 40px;
+  }
+
+  .sc-solution-card {
+    min-height: 180px;
+    padding: 25px;
+  }
+
+  .sc-solution-card h3 {
+    margin-top: 20px;
+    font-size: 26px;
+  }
+
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .sc-solution-card {
+    transition: none;
+  }
+
+  .sc-solution-card:hover {
+    transform: none;
+  }
+
+}

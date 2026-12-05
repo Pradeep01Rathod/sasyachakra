@@ -1,0 +1,259 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap');
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: none;
+  min-height: 100%;
+}
+
+.sc-home {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  background: #163b2c;
+  color: #fafaf5;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.sc-home * {
+  box-sizing: border-box;
+}
+
+/* Full-screen agricultural background */
+
+.sc-home .sc-hero {
+  width: 100%;
+  min-height: 100svh;
+  position: relative;
+
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(10, 40, 27, 0.85) 0%,
+      rgba(10, 40, 27, 0.65) 35%,
+      rgba(10, 40, 27, 0.30) 70%,
+      rgba(10, 40, 27, 0.12) 100%
+    ),
+    url('/images/farmland.jpg');
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  display: flex;
+  align-items: flex-end;
+}
+
+/* Main content */
+
+.sc-content {
+  width: 83.2%;
+  margin: 0 auto;
+  padding: 110px 0 18px;
+
+  animation: sc-reveal 0.9s ease-out both;
+}
+
+/* Small heading */
+
+.sc-label {
+  color: #95ad6a;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  line-height: 1.6;
+  margin: 0 0 34px;
+}
+
+/* Large serif heading */
+
+.sc-home .sc-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(48px, 6vw, 112px);
+  font-weight: 500;
+  line-height: 1.055;
+  letter-spacing: -0.035em;
+  color: #fafaf5;
+  margin: 0;
+}
+
+.sc-title span {
+  color: #95ad6a;
+}
+
+/* Description */
+
+.sc-home .sc-description {
+  color: #d8e1d7;
+  max-width: 575px;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.95;
+  margin: 32px 0 0;
+}
+
+/* Buttons */
+
+.sc-buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 36px;
+}
+
+.sc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 54px;
+  padding: 17px 26px;
+
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+
+  border: 1px solid transparent;
+  border-radius: 0;
+
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease;
+}
+
+.sc-primary {
+  background: #95ad6a;
+  color: #173b2b;
+  border-color: #95ad6a;
+}
+
+.sc-primary:hover {
+  background: #b0c68a;
+  color: #173b2b;
+  transform: translateY(-2px);
+}
+
+.sc-secondary {
+  background: transparent;
+  color: #ffffff;
+  border-color: rgba(255,255,255,0.5);
+}
+
+.sc-secondary:hover {
+  background: rgba(255,255,255,0.12);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.sc-btn:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 4px;
+}
+
+/* Bottom caption */
+
+.sc-footer-label {
+  margin: 9px 0 0;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1.2px;
+  color: #d6e2cf;
+}
+
+/* Hide the old landing page inside operations */
+
+.operations-route > .navigation,
+.operations-route > .menu-overlay,
+.operations-route > main > .hero,
+.operations-route > main > #challenge,
+.operations-route > main > #technology {
+  display: none !important;
+}
+
+/* Animation */
+
+@keyframes sc-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tablet */
+
+@media (max-width: 1024px) {
+  .sc-content {
+    width: 88%;
+    padding: 80px 0 30px;
+  }
+
+  .sc-home .sc-title {
+    font-size: clamp(48px, 8vw, 85px);
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .sc-home .sc-hero {
+    align-items: center;
+    background-position: 58% center;
+  }
+
+  .sc-content {
+    width: 88%;
+    padding: 60px 0;
+  }
+
+  .sc-home .sc-title {
+    font-size: clamp(36px, 9vw, 58px);
+    line-height: 1.15;
+  }
+
+  .sc-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 24px;
+  }
+
+  .sc-home .sc-description {
+    font-size: 15px;
+    line-height: 1.8;
+    margin-top: 24px;
+  }
+
+  .sc-buttons {
+    flex-direction: column;
+    align-items: stretch;
+    margin-top: 28px;
+    gap: 12px;
+  }
+
+  .sc-btn {
+    width: 100%;
+  }
+
+  .sc-footer-label {
+    font-size: 9px;
+    margin-top: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-home * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
