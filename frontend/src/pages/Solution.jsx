@@ -1,13 +1,7 @@
-
-import { Link } from 'react-router-dom'
-
-import {
-  ArrowUpRight,
-  ArrowLeft,
-} from 'lucide-react'
-
+import { useEffect } from 'react'
+import { Link, useLocation } from 'react-router-dom'
+import { ArrowLeft, ArrowUpRight } from 'lucide-react'
 import styles from '../styles/Solution.module.css'
-
 
 const steps = [
   {
@@ -36,23 +30,24 @@ const steps = [
   },
 ]
 
+export default function Solution({ embedded = false }) {
+  const { hash } = useLocation()
 
-export default function Solution() {
+  useEffect(() => {
+    if (!embedded && hash === '#mission') {
+      requestAnimationFrame(() => {
+        document.getElementById('mission')?.scrollIntoView({ behavior: 'smooth' })
+      })
+    }
+  }, [embedded, hash])
+
   return (
     <div className={styles.page}>
-
-      {/* SOLUTION SECTION */}
-
-      <section className={styles.section}>
-
+      <section id="solution" className={styles.section}>
         <div className={styles.container}>
-
-          {/* CENTERED HEADING */}
-
           <div className={styles.heading}>
-
             <p className={styles.label}>
-              INTRODUCING SASYA CHARKA
+              INTRODUCING SASYACHAKRA
             </p>
 
             <h2 className={styles.title}>
@@ -65,25 +60,18 @@ export default function Solution() {
             </h2>
 
             <p className={styles.description}>
-              Sasya Charka aims to bring farmers, buyers,
-              machinery providers and transport services
-              together on one platform.
+              Sasyachakra brings farmers, biomass buyers,
+              machinery operators and transport providers
+              together on one deadline-driven platform.
             </p>
-
           </div>
 
-
-          {/* PREDICT - MATCH - COLLECT - EARN */}
-
           <div className={styles.grid}>
-
             {steps.map((step) => (
-
               <article
                 key={step.number}
                 className={styles.card}
               >
-
                 <span className={styles.number}>
                   {step.number}
                 </span>
@@ -95,27 +83,17 @@ export default function Solution() {
                 <p className={styles.cardDescription}>
                   {step.description}
                 </p>
-
               </article>
-
             ))}
-
           </div>
-
         </div>
-
       </section>
-
-
-      {/* MISSION SECTION */}
 
       <section
         id="mission"
         className={styles.mission}
       >
-
         <div className={styles.container}>
-
           <p className={styles.label}>
             OUR CORE INNOVATION
           </p>
@@ -129,50 +107,52 @@ export default function Solution() {
           </h2>
 
           <p className={styles.missionText}>
-            Sasyachakra connects farmers, machinery
-            operators, transportation providers and
-            biomass buyers through intelligent
-            agricultural residue management.
+            Sasyachakra coordinates farmers, balers,
+            trucks and biomass buyers using constraint-based
+            mathematical optimization.
           </p>
 
           <p className={styles.missionText}>
-            Our proposed Automatic Deadline Rescue
-            Engine will identify alternative collection
-            plans when an existing operation fails.
+            Our Automatic Deadline Rescue Engine detects
+            resource breakdowns or buyer cancellations,
+            re-optimizes feasible replacement schedules,
+            and escalates impossible deadlines transparently.
           </p>
 
-
           <div className={styles.actions}>
-
             <Link
-              to="/#command-centre"
+              to="/dashboard"
               className={styles.primary}
             >
               Launch Command Centre
               <ArrowUpRight size={16} />
             </Link>
 
-            <Link
-              to="/#home"
-              className={styles.secondary}
-            >
-              <ArrowLeft size={16} />
-              Back to Home
-            </Link>
-
+            {embedded ? (
+              <a
+                href="#home"
+                className={styles.secondary}
+              >
+                <ArrowLeft size={16} />
+                Back to Top
+              </a>
+            ) : (
+              <Link
+                to="/"
+                className={styles.secondary}
+              >
+                <ArrowLeft size={16} />
+                Back to Home
+              </Link>
+            )}
           </div>
 
-
           <small className={styles.status}>
-            Live stakeholder management is available.
-            Automatic optimization and deadline rescue
-            are under development.
+            Powered by FastAPI, Supabase PostgreSQL, SciPy MILP scheduling,
+            NASA FIRMS observations, Open-Meteo weather checks, and Automatic Deadline Rescue.
           </small>
-
         </div>
-
       </section>
-
     </div>
   )
 }
