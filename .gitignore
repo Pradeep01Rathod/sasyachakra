@@ -39,3 +39,44 @@ Thumbs.db
 # Local IDE configuration
 .vscode/
 .idea/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+
+# Frontend
+node_modules/
+dist/
+.vite/
+coverage/
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+
+# Logs
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Archives
+*.zip
